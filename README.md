@@ -47,3 +47,11 @@ Read [the edition2.4 project record](DOCUMENT-FIRST-REVIEW.md) for source author
 ## Current design and sharing assets
 
 See DESIGN.md and branding/README.md. `npm run branding` rebuilds identity and OG assets from the pinned canonical renderer; set branding/site.json to the actual public URL before deploying elsewhere. The linked review demo uses fictional seed data and retains the documented runtime write/privacy limits.
+
+## Consumer regression checks
+
+GitHub Actions runs the affected browser tasks in Chromium, Firefox and WebKit using the pinned Playwright 1.64.1 Linux container. Source/unit checks also run before browser acceptance. The browser script uses the strict accessibility/paint helpers from [design-system revision 63aa695](https://github.com/pagelove/design-system/tree/63aa695a52e38243fe07cb26b48d0ee6e7f95b5a); active-link contrast and unresolved incomplete findings cannot be waived. This test-tool pin does not change the app runtime design.
+
+For local execution, clone that exact design-system revision beside this repository, run its pinned dependency installation and Playwright browser installation, then run `node scripts/check-consumer-browser.mjs portfolio` here. If located elsewhere, set `DESIGN_SYSTEM_ROOT` to that checkout. The default runs all three engines; `CONSUMER_ENGINES` may select a comma-separated subset for diagnosis, but CI always runs all three. Results, original scans, measured resolutions and screenshots are saved under ignored `test-results/consumer/` (or `CONSUMER_EVIDENCE`).
+
+The fixture binds loopback, blocks external requests and rejects writes. It verifies source hashes, six viewport widths (320/375/768/1024/1280/1768 at height 900), populated/reduced-motion accessibility and relevant keyboard/edit/recovery behaviors. Screenshots are review evidence, not automatic visual acceptance or pixel baselines. These checks do not deploy the app or certify live permissions, device/assistive-technology behavior or every WCAG criterion.
